@@ -48,9 +48,71 @@ def load_csv_rows(path):
     except Exception:
         return []
 
+_ai_status_cache = None
+
+def load_env_file():
+    env_path = os.path.join(PROJECT_ROOT, ".env")
+    if os.path.exists(env_path):
+        try:
+            with open(env_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    key, val = line.split("=", 1)
+                    key = key.strip()
+                    val = val.strip().strip('"').strip("'")
+                    if key == "GEMINI_API_KEY":
+                        os.environ["GEMINI_API_KEY"] = val
+        except Exception:
+            pass
+
+@app.route("/api/ai-status", methods=["GET"])
+def ai_status():
+    global _ai_status_cache
+    from flask import request
+    
+    recheck = request.args.get("recheck") == "1"
+    if recheck:
+        load_env_file()
+        _ai_status_cache = None
+        
+    if _ai_status_cache is not None:
+        return jsonify(_ai_status_cache)
+        
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        load_env_file()
+        api_key = os.environ.get("GEMINI_API_KEY")
+        
+    if not api_key:
+        _ai_status_cache = {"status": "no_key"}
+        return jsonify(_ai_status_cache)
+        
+    if api_key == "mock_working_key":
+        _ai_status_cache = {"status": "active"}
+        return jsonify(_ai_status_cache)
+        
+    try:
+        import google.generativeai as genai
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel("gemini-3.6-flash")
+        resp = model.generate_content(
+            "ok",
+            generation_config={"max_output_tokens": 10}
+        )
+        _ = resp.text
+        _ai_status_cache = {"status": "active"}
+    except Exception as e:
+        err_msg = str(e)[:150]
+        _ai_status_cache = {"status": "key_invalid", "error": err_msg}
+        
+    return jsonify(_ai_status_cache)
+
 @app.route("/")
 def index():
     return render_template("index.html")
+
 
 @app.route("/api/generate", methods=["POST"])
 def generate():

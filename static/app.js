@@ -14,6 +14,8 @@ const status03 = document.getElementById('status-03');
 // Other Layout Elements
 const geminiStatusBanner = document.getElementById('gemini-status-banner');
 const bannerStampText = document.getElementById('banner-stamp-text');
+const bannerErrorText = document.getElementById('banner-error-text');
+const btnRecheck = document.getElementById('btn-recheck');
 const statsGrid = document.getElementById('stats-grid');
 const resultsBook = document.getElementById('results-book');
 const consoleBox = document.getElementById('console-box');
@@ -40,6 +42,49 @@ function logOutput(stdout, stderr = '') {
     consoleBox.classList.remove('hidden');
     consoleLog.textContent = stdout + (stderr ? '\n--- ERRORS ---\n' + stderr : '');
     consoleLog.scrollTop = consoleLog.scrollHeight;
+}
+
+async function updateAiStatus(forceRecheck = false) {
+    try {
+        const url = forceRecheck ? '/api/ai-status?recheck=1' : '/api/ai-status';
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        geminiStatusBanner.className = 'ai-banner';
+        bannerErrorText.classList.add('hidden');
+        bannerErrorText.textContent = '';
+        
+        if (data.status === 'active') {
+            geminiStatusBanner.classList.add('active-mode');
+            bannerStampText.textContent = 'AI Layer: Gemini Active';
+            statLlmDesc.textContent = 'Gemini LLM matches';
+        } else if (data.status === 'key_invalid') {
+            geminiStatusBanner.classList.add('invalid-mode');
+            bannerStampText.textContent = 'AI Layer: Key Invalid';
+            bannerErrorText.textContent = `API Error: ${data.error}`;
+            bannerErrorText.classList.remove('hidden');
+            statLlmDesc.textContent = 'Heuristic fallback (invalid key)';
+        } else {
+            geminiStatusBanner.classList.add('no-key-mode');
+            bannerStampText.textContent = 'AI Layer: No Key Set';
+            statLlmDesc.textContent = 'Heuristic fallback (no key)';
+        }
+        geminiStatusBanner.classList.remove('hidden');
+    } catch (err) {
+        console.error('Failed to fetch AI status:', err);
+    }
+}
+
+if (btnRecheck) {
+    btnRecheck.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const originalText = btnRecheck.textContent;
+        btnRecheck.textContent = '[ CHECKING... ]';
+        btnRecheck.disabled = true;
+        await updateAiStatus(true);
+        btnRecheck.textContent = originalText;
+        btnRecheck.disabled = false;
+    });
 }
 
 // Generate Data call
@@ -103,16 +148,7 @@ btnReconcile.addEventListener('click', async () => {
             statExceptions.textContent = exceptionsCount;
             
             // Render AI Banner
-            geminiStatusBanner.classList.remove('hidden');
-            if (data.summary.gemini_key_set) {
-                geminiStatusBanner.className = 'ai-banner active-mode';
-                bannerStampText.textContent = 'AI Layer: Gemini Active';
-                statLlmDesc.textContent = 'Gemini LLM matches';
-            } else {
-                geminiStatusBanner.className = 'ai-banner fallback-mode';
-                bannerStampText.textContent = 'AI Layer: Heuristic Fallback (No Key)';
-                statLlmDesc.textContent = 'Heuristic fallback matches';
-            }
+            await updateAiStatus();
             
             // Render Tables
             renderMatches(data.matches);
@@ -277,3 +313,7 @@ function switchTab(tabId) {
     const targetContent = document.getElementById(tabId);
     if (targetContent) targetContent.classList.add('active');
 }
+
+// Initial load checks
+updateAiStatus();
+

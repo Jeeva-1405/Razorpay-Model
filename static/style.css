@@ -191,6 +191,7 @@ body {
     padding: 20px 40px;
     border-radius: 4px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
@@ -204,11 +205,28 @@ body {
     color: var(--stamp-green);
 }
 
-.ai-banner.fallback-mode {
+.ai-banner.invalid-mode {
     background-color: #FDF3E7; /* Light amber paper */
     border: 2px dashed var(--stamp-amber);
     color: var(--stamp-amber);
 }
+
+.ai-banner.no-key-mode {
+    background-color: #EAECEE; /* Light gray paper */
+    border: 2px dashed #7A8B99;
+    color: #5A6B79;
+}
+
+.banner-error {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    display: block;
+    max-width: 650px;
+    word-break: break-all;
+    opacity: 0.85;
+}
+
 
 .banner-stamp {
     font-family: 'Fraunces', serif;
