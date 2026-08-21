@@ -43,26 +43,26 @@ below the confidence threshold, it's logged as an exception with a reason.
 
 ## Results
 
-_Run with real Gemini API key (`gemini-3.6-flash`). 3 of 9 LLM calls produced full transaction-specific
-reasoning; the remaining 6 hit the free-tier rate limit (5 RPM cap) and fell back to heuristics.
-Upgrade to a paid API tier to eliminate the rate-limit fallback. Every failure is surfaced verbatim
-in `output/audit_log.json` — nothing is silently swallowed._
+_Run with `gemini-3.6-flash` via `google-generativeai` SDK. 4 of 9 LLM calls returned
+real transaction-specific reasoning; the remaining 5 hit the free-tier RPM cap and fell
+back to the deterministic heuristic. All failures are logged verbatim in the audit trail.
+Upgrade to a paid Gemini API tier to eliminate rate-limit fallback._
 
 | Metric | Value |
 |---|---|
-| Settlements matched | `48 / 55 (87.3%)` |
+| Settlements matched | `46 / 55 (83.6%)` |
 | Matched by rules layer | `42` |
-| Matched by LLM / heuristic layer | `6` |
+| Matched by LLM layer | `4` |
 | Accuracy on matches made | `100.0%` |
-| Recall (of all real matches) | `90.6%` |
-| Exceptions logged | `20` |
+| Recall (of all real matches) | `86.8%` |
+| Exceptions logged | `24` |
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
 python src/generate_data.py     # creates data/ledger.csv, settlement.csv, ground_truth.csv
-export ANTHROPIC_API_KEY=sk-...  # optional — falls back to a heuristic without it
+export GEMINI_API_KEY=...       # free key from aistudio.google.com — falls back to a heuristic without it
 python src/reconcile.py         # creates output/matches.csv, exceptions.csv, audit_log.json
 python src/evaluate.py          # checks output against hidden ground truth
 ```

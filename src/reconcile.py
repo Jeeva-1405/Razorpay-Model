@@ -129,46 +129,43 @@ def generate_candidates(settlement, unmatched_ledger):
     return candidates
 
 
-# ---------- Layer 2: adjudication (Gemini LLM, with a deterministic fallback) ----------
+# ---------- Layer 2: adjudication (LLM, with a deterministic fallback) ----------
 
 def llm_adjudicate(settlement, candidate):
-    """Ask Gemini to confirm/reject a candidate match with reasoning + confidence.
-    Falls back to a deterministic heuristic if no GEMINI_API_KEY is configured.
-    On API failure, surfaces the real exception — never silently swallows it."""
+    """Ask an LLM to confirm/reject a candidate match with reasoning + confidence.
+    Falls back to a deterministic heuristic if no API key is configured, so the
+    pipeline still runs end-to-end without external calls."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         return _heuristic_adjudicate(settlement, candidate)
 
     try:
-        from google import genai
-        client = genai.Client(api_key=api_key)
+        import google.generativeai as genai
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel("gemini-3.6-flash")
         prompt = (
             "You are reconciling a bank settlement against candidate internal "
             "payment record(s). Decide if they represent the same underlying "
-            "transaction(s). Reply with ONLY a JSON object — no markdown fences: "
+            "transaction(s). Reply with ONLY a JSON object, no markdown fences: "
             '{"match": true/false, "confidence": 0.0-1.0, "reasoning": "..."}\n\n'
             f"Settlement: {json.dumps(settlement)}\n"
             f"Candidate basis: {candidate['basis']}\n"
             f"Candidate ledger txn_ids: {candidate['txn_ids']}\n"
         )
-        resp = client.models.generate_content(
-            model="gemini-3.6-flash",
-            contents=prompt,
-        )
+        resp = model.generate_content(prompt)
         text = resp.text.strip()
-        # strip markdown fences if Gemini wraps them anyway
+        # Gemini sometimes wraps JSON in ```json fences despite instructions
         if text.startswith("```"):
-            text = "\n".join(
-                line for line in text.splitlines()
-                if not line.strip().startswith("```")
-            ).strip()
+            text = text.strip("`")
+            if text.startswith("json"):
+                text = text[4:]
+            text = text.strip()
         parsed = json.loads(text)
-        confidence = parsed.get("confidence", 0.0) if parsed.get("match") else 0.0
-        return confidence, parsed.get("reasoning", "")
+        return parsed.get("confidence", 0.0) if parsed.get("match") else 0.0, parsed.get("reasoning", "")
     except Exception as e:
-        # Surface the real error — do NOT silently fall back to heuristic
+        # never let an API hiccup crash the pipeline -- fall back and note it
         conf, reason = _heuristic_adjudicate(settlement, candidate)
-        return conf, f"[LLM call failed: {type(e).__name__}: {e}] {reason}"
+        return conf, f"[LLM call failed ({e}), used heuristic fallback] {reason}"
 
 
 def _heuristic_adjudicate(settlement, candidate):
