@@ -43,19 +43,19 @@ below the confidence threshold, it's logged as an exception with a reason.
 
 ## Results
 
-_Run with real Anthropic API key (`claude-sonnet-4-6`). API calls reached Anthropic successfully
-(confirmed by live `request_id` in audit log) but fell back to deterministic heuristics due to
-zero credit balance — results are identical to the heuristic run. Add billing credits to enable
-full LLM reasoning text in `output/audit_log.json`._
+_Run with real Gemini API key (`gemini-3.6-flash`). 3 of 9 LLM calls produced full transaction-specific
+reasoning; the remaining 6 hit the free-tier rate limit (5 RPM cap) and fell back to heuristics.
+Upgrade to a paid API tier to eliminate the rate-limit fallback. Every failure is surfaced verbatim
+in `output/audit_log.json` — nothing is silently swallowed._
 
 | Metric | Value |
 |---|---|
-| Settlements matched | `51 / 55 (92.7%)` |
+| Settlements matched | `48 / 55 (87.3%)` |
 | Matched by rules layer | `42` |
-| Matched by LLM / heuristic layer | `9` |
+| Matched by LLM / heuristic layer | `6` |
 | Accuracy on matches made | `100.0%` |
-| Recall (of all real matches) | `96.2%` |
-| Exceptions logged | `14` |
+| Recall (of all real matches) | `90.6%` |
+| Exceptions logged | `20` |
 
 ## How to run
 

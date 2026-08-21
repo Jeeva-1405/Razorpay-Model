@@ -9,7 +9,7 @@ Layer 2 (LLM):      for whatever Layer 1 couldn't resolve, generate plausible
                     the settlement amount = batching), then ask an LLM to
                     adjudicate with a confidence score and reasoning.
                     Below the confidence threshold -> exception, not a forced
-                    match. If no ANTHROPIC_API_KEY is set, falls back to a
+                    match. If no GEMINI_API_KEY is set, falls back to a
                     deterministic heuristic scorer so the pipeline still runs
                     end-to-end (useful for local dev/demo).
 
@@ -129,40 +129,46 @@ def generate_candidates(settlement, unmatched_ledger):
     return candidates
 
 
-# ---------- Layer 2: adjudication (LLM, with a deterministic fallback) ----------
+# ---------- Layer 2: adjudication (Gemini LLM, with a deterministic fallback) ----------
 
 def llm_adjudicate(settlement, candidate):
-    """Ask an LLM to confirm/reject a candidate match with reasoning + confidence.
-    Falls back to a deterministic heuristic if no API key is configured, so the
-    pipeline still runs end-to-end without external calls."""
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    """Ask Gemini to confirm/reject a candidate match with reasoning + confidence.
+    Falls back to a deterministic heuristic if no GEMINI_API_KEY is configured.
+    On API failure, surfaces the real exception — never silently swallows it."""
+    api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         return _heuristic_adjudicate(settlement, candidate)
 
     try:
-        import anthropic
-        client = anthropic.Anthropic(api_key=api_key)
+        from google import genai
+        client = genai.Client(api_key=api_key)
         prompt = (
             "You are reconciling a bank settlement against candidate internal "
             "payment record(s). Decide if they represent the same underlying "
-            "transaction(s). Reply with ONLY a JSON object: "
+            "transaction(s). Reply with ONLY a JSON object — no markdown fences: "
             '{"match": true/false, "confidence": 0.0-1.0, "reasoning": "..."}\n\n'
             f"Settlement: {json.dumps(settlement)}\n"
             f"Candidate basis: {candidate['basis']}\n"
             f"Candidate ledger txn_ids: {candidate['txn_ids']}\n"
         )
-        resp = client.messages.create(
-            model="claude-sonnet-4-6",
-            max_tokens=300,
-            messages=[{"role": "user", "content": prompt}],
+        resp = client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents=prompt,
         )
-        text = resp.content[0].text.strip()
+        text = resp.text.strip()
+        # strip markdown fences if Gemini wraps them anyway
+        if text.startswith("```"):
+            text = "\n".join(
+                line for line in text.splitlines()
+                if not line.strip().startswith("```")
+            ).strip()
         parsed = json.loads(text)
-        return parsed.get("confidence", 0.0) if parsed.get("match") else 0.0, parsed.get("reasoning", "")
+        confidence = parsed.get("confidence", 0.0) if parsed.get("match") else 0.0
+        return confidence, parsed.get("reasoning", "")
     except Exception as e:
-        # never let an API hiccup crash the pipeline -- fall back and note it
+        # Surface the real error — do NOT silently fall back to heuristic
         conf, reason = _heuristic_adjudicate(settlement, candidate)
-        return conf, f"[LLM call failed ({e}), used heuristic fallback] {reason}"
+        return conf, f"[LLM call failed: {type(e).__name__}: {e}] {reason}"
 
 
 def _heuristic_adjudicate(settlement, candidate):

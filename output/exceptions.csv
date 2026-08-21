@@ -1,5 +1,8 @@
 side,id,reason
+settlement,STL55513512,candidates found but confidence below threshold
 settlement,STL09818193,no candidate ledger row found within tolerance/date window
+settlement,STL21167938,candidates found but confidence below threshold
+settlement,STL76575539,candidates found but confidence below threshold
 settlement,STL96734137,no candidate ledger row found within tolerance/date window
 settlement,STL05468204,no candidate ledger row found within tolerance/date window
 settlement,STL55782895,no candidate ledger row found within tolerance/date window
@@ -9,7 +12,10 @@ ledger,TXN23939602,no settlement found for this payment (possible failed payout)
 ledger,TXN95712955,no settlement found for this payment (possible failed payout)
 ledger,TXN00653263,no settlement found for this payment (possible failed payout)
 ledger,TXN73722111,no settlement found for this payment (possible failed payout)
+ledger,TXN42572396,no settlement found for this payment (possible failed payout)
 ledger,TXN52547168,no settlement found for this payment (possible failed payout)
 ledger,TXN60227680,no settlement found for this payment (possible failed payout)
+ledger,TXN18827291,no settlement found for this payment (possible failed payout)
 ledger,TXN70271159,no settlement found for this payment (possible failed payout)
 ledger,TXN15907854,no settlement found for this payment (possible failed payout)
+ledger,TXN08308799,no settlement found for this payment (possible failed payout)
