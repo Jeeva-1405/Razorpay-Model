@@ -10,6 +10,7 @@ Run: python src/evaluate.py   (after generate_data.py and reconcile.py)
 
 import argparse
 import csv
+import json
 import os
 
 
@@ -61,6 +62,18 @@ def main():
     print(f"\nRecall (of {total_truth} real matches, how many we correctly found): {recall:.1f}%")
     print("\nReport BOTH accuracy and recall in your README -- a system that only")
     print("attempts easy matches can have high accuracy but low recall.")
+
+    summary = {
+        "matches_made": total,
+        "correct": correct,
+        "accuracy_pct": accuracy,
+        "recall_pct": recall,
+        "total_ground_truth": total_truth,
+        "wrong_count": len(wrong)
+    }
+    os.makedirs("output", exist_ok=True)
+    with open("output/evaluation_summary.json", "w") as f:
+        json.dump(summary, f, indent=2)
 
 
 if __name__ == "__main__":

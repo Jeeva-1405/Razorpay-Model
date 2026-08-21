@@ -140,3 +140,32 @@ The following scripts enhance the core reconciliation pipeline:
     *   **Purpose**: Simulates a real-world scenario where finance operators manually audit reconciliation exceptions.
     *   **How to run**: `python src/review_exceptions.py`. An interactive CLI loops through logged exceptions, allowing operators to approve, manually resolve by entering a match ID and note, or skip them. State is saved progressively to `output/exceptions_reviewed.csv`, supporting Ctrl+C interrupts.
 
+---
+
+## Web UI
+
+A local web application is available to run and visualize the reconciliation process interactively:
+
+### Windows (Automated)
+
+Simply run the batch file in the root directory:
+```cmd
+run_web.bat
+```
+This script will automatically detect and activate any virtual environment, prompt or load your `GEMINI_API_KEY`, install/verify dependencies (including Flask), launch your default browser to `http://localhost:5000`, and start the Flask web server.
+
+### macOS / Linux / Manual
+
+1.  **Install dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+2.  **Start the server**:
+    ```bash
+    python app.py
+    ```
+3.  **Access the application**:
+    Open [http://localhost:5000](http://localhost:5000) in your web browser.
+
+
+

@@ -1,0 +1,121 @@
+import csv
+import json
+import os
+import subprocess
+import sys
+from flask import Flask, jsonify, render_template
+
+app = Flask(__name__)
+
+PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
+
+def run_script(script_name):
+    script_path = os.path.join(PROJECT_ROOT, "src", script_name)
+    try:
+        # Execute using the same Python interpreter as the host
+        res = subprocess.run(
+            [sys.executable, script_path],
+            capture_output=True,
+            text=True,
+            cwd=PROJECT_ROOT
+        )
+        if res.returncode != 0:
+            return False, res.stderr or res.stdout or f"Subprocess exited with code {res.returncode}"
+        return True, res.stdout
+    except Exception as e:
+        return False, str(e)
+
+def count_csv_rows(filename):
+    path = os.path.join(PROJECT_ROOT, "data", filename)
+    if not os.path.exists(path):
+        return 0
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            header = next(reader, None)
+            if not header:
+                return 0
+            return sum(1 for _ in reader)
+    except Exception:
+        return 0
+
+def load_csv_rows(path):
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    except Exception:
+        return []
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/api/generate", methods=["POST"])
+def generate():
+    success, output_or_err = run_script("generate_data.py")
+    if not success:
+        return jsonify({"success": False, "error": output_or_err}), 400
+    
+    counts = {
+        "ledger": count_csv_rows("ledger.csv"),
+        "settlement": count_csv_rows("settlement.csv"),
+        "ground_truth": count_csv_rows("ground_truth.csv")
+    }
+    return jsonify({"success": True, "counts": counts, "stdout": output_or_err})
+
+@app.route("/api/reconcile", methods=["POST"])
+def reconcile():
+    success, output_or_err = run_script("reconcile.py")
+    if not success:
+        return jsonify({"success": False, "error": output_or_err}), 400
+
+    matches_path = os.path.join(PROJECT_ROOT, "output", "matches.csv")
+    exceptions_path = os.path.join(PROJECT_ROOT, "output", "exceptions.csv")
+    
+    matches = load_csv_rows(matches_path)
+    exceptions = load_csv_rows(exceptions_path)
+    
+    total_settlements = count_csv_rows("settlement.csv")
+    matched_rules = sum(1 for m in matches if m.get("matched_by", "").startswith("rule"))
+    matched_llm = sum(1 for m in matches if m.get("matched_by") == "llm")
+    gemini_key_set = bool(os.environ.get("GEMINI_API_KEY"))
+
+    return jsonify({
+        "success": True,
+        "matches": matches,
+        "exceptions": exceptions,
+        "summary": {
+            "total_settlements": total_settlements,
+            "matched_rules": matched_rules,
+            "matched_llm": matched_llm,
+            "gemini_key_set": gemini_key_set
+        },
+        "stdout": output_or_err
+    })
+
+@app.route("/api/evaluate", methods=["POST"])
+def evaluate():
+    success, output_or_err = run_script("evaluate.py")
+    if not success:
+        return jsonify({"success": False, "error": output_or_err}), 400
+
+    summary_path = os.path.join(PROJECT_ROOT, "output", "evaluation_summary.json")
+    if not os.path.exists(summary_path):
+        return jsonify({"success": False, "error": "Evaluation summary JSON not found."}), 500
+
+    try:
+        with open(summary_path, "r", encoding="utf-8") as f:
+            summary_data = json.load(f)
+    except Exception as e:
+        return jsonify({"success": False, "error": f"Failed to parse evaluation summary: {str(e)}"}), 500
+
+    return jsonify({
+        "success": True,
+        "summary": summary_data,
+        "stdout": output_or_err
+    })
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=True)

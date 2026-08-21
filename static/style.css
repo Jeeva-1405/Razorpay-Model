@@ -1,0 +1,447 @@
+/* Color Palette */
+:root {
+    --bg-desk: #12181F;        /* Dark ink-navy background */
+    --bg-paper: #F6F1E7;       /* Warm paper-cream ledger sheet */
+    --text-ink: #1C232B;       /* Deep dark ink color for text on paper */
+    --text-light: #8E99A5;     /* Light grayish blue for subtexts on desk */
+    
+    /* Stamp Colors */
+    --stamp-green: #1E4A38;    /* Deep green ink */
+    --stamp-mustard: #9A7B1C;  /* Ochre / Mustard ink */
+    --stamp-amber: #A04A00;    /* Amber ink */
+    
+    --border-ledger: #E8DFCF;  /* Paper folds/lines border */
+}
+
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-desk);
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--text-ink);
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Typography styles */
+.serif-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 2.8rem;
+    color: #F6F1E7; /* Light paper color on dark desk */
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mono {
+    font-family: 'IBM Plex Mono', monospace !important;
+}
+
+/* Desk container */
+.desk {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Paper Ledger sheets */
+.ledger-sheet {
+    background-color: var(--bg-paper);
+    padding: 30px 40px;
+    border-radius: 4px;
+    box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.3),
+        0 15px 30px rgba(0, 0, 0, 0.2),
+        inset 0 0 100px rgba(0, 0, 0, 0.04); /* Subtle page vignette */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative vertical red line of accountant ledger */
+.ledger-sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 25px;
+    width: 1px;
+    background-color: rgba(220, 100, 100, 0.3);
+}
+
+.sheet-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-ledger);
+    padding-left: 10px;
+}
+
+/* Pipeline Steps styling */
+.pipeline-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding-left: 10px;
+}
+
+.step-card {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--border-ledger);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.step-card.disabled {
+    opacity: 0.45;
+}
+
+.step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
+
+.step-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.step-desc {
+    font-size: 0.88rem;
+    color: #5A626A;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.status-indicator {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    color: var(--stamp-amber);
+    font-weight: 600;
+}
+
+.status-indicator.ready {
+    color: var(--stamp-green);
+}
+
+.status-indicator.completed {
+    color: #4A5568;
+}
+
+/* Ledger buttons */
+.ledger-btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: var(--text-ink);
+    color: var(--bg-paper);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.ledger-btn:hover:not(:disabled) {
+    background-color: #2F3944;
+}
+
+.ledger-btn:disabled {
+    background-color: var(--border-ledger);
+    color: rgba(28, 35, 43, 0.4);
+    cursor: not-allowed;
+}
+
+/* AI Banner status styling */
+.ai-banner {
+    padding: 20px 40px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.ai-banner.active-mode {
+    background-color: #E2ECE5; /* Light green paper */
+    border: 2px dashed var(--stamp-green);
+    color: var(--stamp-green);
+}
+
+.ai-banner.fallback-mode {
+    background-color: #FDF3E7; /* Light amber paper */
+    border: 2px dashed var(--stamp-amber);
+    color: var(--stamp-amber);
+}
+
+.banner-stamp {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 4px double currentColor;
+    padding: 5px 20px;
+    letter-spacing: 0.05em;
+    transform: rotate(-2.5deg);
+    display: inline-block;
+}
+
+/* Stats Cards Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6C757D;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-ink);
+    margin-bottom: 4px;
+}
+
+.stat-sub {
+    font-size: 0.85rem;
+    color: #6C757D;
+}
+
+/* Ledger Book for tables */
+.ledger-book {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.ledger-tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.tab-btn {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    background-color: rgba(246, 241, 231, 0.15);
+    color: #A3ADB9;
+    border: none;
+    padding: 12px 25px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: rgba(246, 241, 231, 0.25);
+    color: #F6F1E7;
+}
+
+.tab-btn.active {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+}
+
+.tab-content {
+    display: none;
+    border-top-left-radius: 0;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Tables and Columns */
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.ledger-table th {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    color: #6C757D;
+    padding: 12px 15px;
+    border-bottom: 2px solid var(--border-ledger);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ledger-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border-ledger);
+    vertical-align: middle;
+}
+
+.ledger-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Rubber Stamp Badges */
+.stamp {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    display: inline-block;
+    border: 3px double currentColor;
+    border-radius: 2px;
+    transform: rotate(-4deg);
+    white-space: nowrap;
+    opacity: 0.9;
+    animation: stamp-press 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.stamp.stamp-rule {
+    color: var(--stamp-green);
+    background-color: rgba(30, 74, 56, 0.05);
+}
+
+.stamp.stamp-llm {
+    color: var(--stamp-mustard);
+    background-color: rgba(154, 123, 28, 0.05);
+}
+
+.stamp.stamp-exception {
+    color: var(--stamp-amber);
+    background-color: rgba(160, 74, 0, 0.05);
+}
+
+/* Interactive reasoning column (expandable) */
+.reasoning-cell {
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    color: #5A626A;
+    transition: color 0.2s ease;
+}
+
+.reasoning-cell:hover {
+    color: var(--text-ink);
+    text-decoration: underline;
+}
+
+.reasoning-cell.expanded {
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Developer Console logs */
+.console-box {
+    margin-top: 20px;
+    padding: 20px 30px;
+}
+
+.console-output {
+    font-size: 0.82rem;
+    color: #F8F9FA;
+    background-color: #1A1F26;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #2C3540;
+    max-height: 250px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* Helpers & States */
+.hidden {
+    display: none !important;
+}
+
+/* Simple animations */
+@keyframes stamp-press {
+    0% {
+        transform: scale(1.4) rotate(-15deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(-4deg);
+        opacity: 0.9;
+    }
+}
+
+.ledger-sheet {
+    animation: sheet-fade-in 0.4s ease-out forwards;
+}
+
+@keyframes sheet-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsiveness constraint */
+@media (max-width: 900px) {
+    .pipeline-steps {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Finance Reconciliation Ledger</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="desk">
+        <header class="desk-header">
+            <h1 class="serif-title">AI Finance Controller</h1>
+            <p class="subtitle">Multi-Source Payment Reconciliation System</p>
+        </header>
+
+        <!-- Steps Section (Ledger Paper Sheet) -->
+        <main class="ledger-sheet step-sheet">
+            <h2 class="sheet-title">Reconciliation Operations</h2>
+            <div class="pipeline-steps">
+                <!-- Step 01 -->
+                <div class="step-card" id="step-01-card">
+                    <div class="step-num">01</div>
+                    <div class="step-details">
+                        <h3>Generate Data</h3>
+                        <p class="step-desc">Create synthetic payments ledger & bank settlement files</p>
+                        <div class="status-indicator" id="status-01">Pending</div>
+                    </div>
+                    <button class="ledger-btn" id="btn-generate">Generate Files</button>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="step-card disabled" id="step-02-card">
+                    <div class="step-num">02</div>
+                    <div class="step-details">
+                        <h3>Run Reconciliation</h3>
+                        <p class="step-desc">Match transactions using Layer 1 (Rules) & Layer 2 (Gemini LLM)</p>
+                        <div class="status-indicator" id="status-02">Awaiting Step 01</div>
+                    </div>
+                    <button class="ledger-btn" id="btn-reconcile" disabled>Execute Run</button>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="step-card disabled" id="step-03-card">
+                    <div class="step-num">03</div>
+                    <div class="step-details">
+                        <h3>Evaluate Accuracy</h3>
+                        <p class="step-desc">Verify results against hidden Ground Truth records</p>
+                        <div class="status-indicator" id="status-03">Awaiting Step 02</div>
+                    </div>
+                    <button class="ledger-btn" id="btn-evaluate" disabled>Verify Accuracy</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Status Banner (Hidden initially) -->
+        <div class="ai-banner hidden" id="gemini-status-banner">
+            <span class="banner-stamp" id="banner-stamp-text">AI Layer: Active</span>
+        </div>
+
+        <!-- Summary Stat Cards -->
+        <div class="stats-grid hidden" id="stats-grid">
+            <div class="ledger-sheet stat-card">
+                <div class="stat-label">Matched Settlements</div>
+                <div class="stat-value mono" id="stat-matched-rate">-</div>
+                <div class="stat-sub" id="stat-matched-raw">-</div>
+            </div>
+            <div class="ledger-sheet stat-card">
+                <div class="stat-label">Rules Matches</div>
+                <div class="stat-value mono" id="stat-rules-matches">-</div>
+                <div class="stat-sub">Deterministic</div>
+            </div>
+            <div class="ledger-sheet stat-card">
+                <div class="stat-label">AI Layer Matches</div>
+                <div class="stat-value mono" id="stat-llm-matches">-</div>
+                <div class="stat-sub" id="stat-llm-desc">-</div>
+            </div>
+            <div class="ledger-sheet stat-card">
+                <div class="stat-label">Exceptions Logged</div>
+                <div class="stat-value mono" id="stat-exceptions">-</div>
+                <div class="stat-sub">Requires manual review</div>
+            </div>
+            <div class="ledger-sheet stat-card eval-stat hidden">
+                <div class="stat-label">Evaluation Accuracy</div>
+                <div class="stat-value mono" id="stat-accuracy">-</div>
+                <div class="stat-sub" id="stat-correct-count">-</div>
+            </div>
+            <div class="ledger-sheet stat-card eval-stat hidden">
+                <div class="stat-label">Evaluation Recall</div>
+                <div class="stat-value mono" id="stat-recall">-</div>
+                <div class="stat-sub" id="stat-truth-count">-</div>
+            </div>
+        </div>
+
+        <!-- Data Display (Tabbed or Split Ledger Book) -->
+        <div class="ledger-book hidden" id="results-book">
+            <!-- Tabs -->
+            <div class="ledger-tabs">
+                <button class="tab-btn active" onclick="switchTab('matches-tab')">Confirmed Matches Ledger</button>
+                <button class="tab-btn" onclick="switchTab('exceptions-tab')">Exceptions List</button>
+            </div>
+
+            <!-- Matches Tab -->
+            <div class="ledger-sheet tab-content active" id="matches-tab">
+                <h2 class="sheet-title">Confirmed Matches</h2>
+                <div class="table-container">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Settlement ID</th>
+                                <th>Ledger Transaction ID(s)</th>
+                                <th>Confidence</th>
+                                <th>Match Layer</th>
+                                <th>Match Reasoning</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matches-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Exceptions Tab -->
+            <div class="ledger-sheet tab-content" id="exceptions-tab">
+                <h2 class="sheet-title">Logged Exceptions</h2>
+                <div class="table-container">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Source Side</th>
+                                <th>Transaction / Record ID</th>
+                                <th>Discrepancy Category</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exceptions-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script console/output modal for developer details -->
+    <div class="console-box ledger-sheet hidden" id="console-box">
+        <h3 class="sheet-title">Terminal Process Logs</h3>
+        <pre class="console-output mono" id="console-log"></pre>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
