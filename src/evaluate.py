@@ -1,0 +1,59 @@
+"""
+Checks output/matches.csv against data/ground_truth.csv.
+
+This is the step most people skip -- a high "match rate" is meaningless if
+some of those matches are wrong. Since we generated the data ourselves, we
+can verify: of the matches we made, how many are actually correct?
+
+Run: python src/evaluate.py   (after generate_data.py and reconcile.py)
+"""
+
+import csv
+
+
+def load_csv(path):
+    with open(path) as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    matches = load_csv("output/matches.csv")
+    ground_truth = {row["settlement_id"]: set(row["txn_ids"].split("|"))
+                     for row in load_csv("data/ground_truth.csv")}
+
+    correct = 0
+    wrong = []
+    for m in matches:
+        settle_id = m["settlement_id"]
+        predicted = set(m["txn_ids"].split("|"))
+        truth = ground_truth.get(settle_id)
+        if truth is None:
+            wrong.append((settle_id, predicted, "TRUTH: no match exists (orphan settlement)"))
+        elif predicted == truth:
+            correct += 1
+        else:
+            wrong.append((settle_id, predicted, truth))
+
+    total = len(matches)
+    accuracy = correct / total * 100 if total else 0
+
+    print(f"Matches made: {total}")
+    print(f"Correct:      {correct} ({accuracy:.1f}%)")
+    print(f"Wrong:        {len(wrong)}")
+
+    if wrong:
+        print("\n--- Incorrect matches (this is your real signal for what to improve) ---")
+        for settle_id, predicted, truth in wrong:
+            print(f"  {settle_id}: predicted {predicted} | truth: {truth}")
+
+    # recall: what fraction of all real settlement->ledger relationships did we find
+    total_truth = len(ground_truth)
+    found_correctly = correct
+    recall = found_correctly / total_truth * 100 if total_truth else 0
+    print(f"\nRecall (of {total_truth} real matches, how many we correctly found): {recall:.1f}%")
+    print("\nReport BOTH accuracy and recall in your README -- a system that only")
+    print("attempts easy matches can have high accuracy but low recall.")
+
+
+if __name__ == "__main__":
+    main()

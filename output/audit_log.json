@@ -1,0 +1,433 @@
+{
+  "matches": [
+    {
+      "settlement_id": "STL42355232",
+      "txn_ids": "TXN77141950",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL94394556",
+      "txn_ids": "TXN37191275",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL10395316",
+      "txn_ids": "TXN99595604",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL50611322",
+      "txn_ids": "TXN90680319",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL75536217",
+      "txn_ids": "TXN14220896",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL75121705",
+      "txn_ids": "TXN72433775",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL67522177",
+      "txn_ids": "TXN48088065",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL41698766",
+      "txn_ids": "TXN26332296",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL81528376",
+      "txn_ids": "TXN55741038",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL79646706",
+      "txn_ids": "TXN31999541",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL80519295",
+      "txn_ids": "TXN56572035",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL72836957",
+      "txn_ids": "TXN67679101",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL16091031",
+      "txn_ids": "TXN42745384",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL59177266",
+      "txn_ids": "TXN88221784",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL95923048",
+      "txn_ids": "TXN93915826",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL39882651",
+      "txn_ids": "TXN27752995",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL21017989",
+      "txn_ids": "TXN12245766",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL67282521",
+      "txn_ids": "TXN32258551",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL47987012",
+      "txn_ids": "TXN41934081",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL61252922",
+      "txn_ids": "TXN33442149",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL83371090",
+      "txn_ids": "TXN53554316",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL49180374",
+      "txn_ids": "TXN84547461",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL71588531",
+      "txn_ids": "TXN53290297",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL26560471",
+      "txn_ids": "TXN56440212",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL41098499",
+      "txn_ids": "TXN17396112",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL64459725",
+      "txn_ids": "TXN34254587",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL20044263",
+      "txn_ids": "TXN87479285",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL93368555",
+      "txn_ids": "TXN83639422",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL51505729",
+      "txn_ids": "TXN76266092",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL60655169",
+      "txn_ids": "TXN05374918",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL97119484",
+      "txn_ids": "TXN00296710",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL03261664",
+      "txn_ids": "TXN86941179",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL48908717",
+      "txn_ids": "TXN12861740",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL05949841",
+      "txn_ids": "TXN84782742",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL78913534",
+      "txn_ids": "TXN17672544",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL38691670",
+      "txn_ids": "TXN01837512",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL78096463",
+      "txn_ids": "TXN56403368",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL60856328",
+      "txn_ids": "TXN38503213",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL36905579",
+      "txn_ids": "TXN95687303",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL26390143",
+      "txn_ids": "TXN22774697",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL50134465",
+      "txn_ids": "TXN00785553",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL20112340",
+      "txn_ids": "TXN45785244",
+      "matched_by": "rule:exact_id_amount_date",
+      "confidence": 1.0,
+      "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
+    },
+    {
+      "settlement_id": "STL55513512",
+      "txn_ids": "TXN08308799",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL55823297",
+      "txn_ids": "TXN46753040|TXN75289253",
+      "matched_by": "llm",
+      "confidence": 0.85,
+      "reasoning": "Accepted: 2-row batch sums to settlement net amount; no closer single-row explanation exists."
+    },
+    {
+      "settlement_id": "STL58454048",
+      "txn_ids": "TXN62209771",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL21167938",
+      "txn_ids": "TXN18827291",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL76575539",
+      "txn_ids": "TXN42572396",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL32944937",
+      "txn_ids": "TXN69835139",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL52695204",
+      "txn_ids": "TXN76773058",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL85800656",
+      "txn_ids": "TXN31876960",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
+    },
+    {
+      "settlement_id": "STL87503099",
+      "txn_ids": "TXN54259618",
+      "matched_by": "llm",
+      "confidence": 0.8,
+      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+    }
+  ],
+  "exceptions": [
+    {
+      "side": "settlement",
+      "id": "STL09818193",
+      "reason": "no candidate ledger row found within tolerance/date window"
+    },
+    {
+      "side": "settlement",
+      "id": "STL96734137",
+      "reason": "no candidate ledger row found within tolerance/date window"
+    },
+    {
+      "side": "settlement",
+      "id": "STL05468204",
+      "reason": "no candidate ledger row found within tolerance/date window"
+    },
+    {
+      "side": "settlement",
+      "id": "STL55782895",
+      "reason": "no candidate ledger row found within tolerance/date window"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN73041938",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN27133320",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN23939602",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN95712955",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN00653263",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN73722111",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN52547168",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN60227680",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN70271159",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN15907854",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    }
+  ]
+}

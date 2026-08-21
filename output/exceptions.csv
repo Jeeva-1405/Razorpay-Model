@@ -1,0 +1,15 @@
+side,id,reason
+settlement,STL09818193,no candidate ledger row found within tolerance/date window
+settlement,STL96734137,no candidate ledger row found within tolerance/date window
+settlement,STL05468204,no candidate ledger row found within tolerance/date window
+settlement,STL55782895,no candidate ledger row found within tolerance/date window
+ledger,TXN73041938,no settlement found for this payment (possible failed payout)
+ledger,TXN27133320,no settlement found for this payment (possible failed payout)
+ledger,TXN23939602,no settlement found for this payment (possible failed payout)
+ledger,TXN95712955,no settlement found for this payment (possible failed payout)
+ledger,TXN00653263,no settlement found for this payment (possible failed payout)
+ledger,TXN73722111,no settlement found for this payment (possible failed payout)
+ledger,TXN52547168,no settlement found for this payment (possible failed payout)
+ledger,TXN60227680,no settlement found for this payment (possible failed payout)
+ledger,TXN70271159,no settlement found for this payment (possible failed payout)
+ledger,TXN15907854,no settlement found for this payment (possible failed payout)
