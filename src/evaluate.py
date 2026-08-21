@@ -8,7 +8,9 @@ can verify: of the matches we made, how many are actually correct?
 Run: python src/evaluate.py   (after generate_data.py and reconcile.py)
 """
 
+import argparse
 import csv
+import os
 
 
 def load_csv(path):
@@ -17,9 +19,15 @@ def load_csv(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Evaluate reconciliation results")
+    parser.add_argument("--ledger", default=os.path.join("data", "ledger.csv"), help="Path to ledger CSV (unused)")
+    parser.add_argument("--settlement", default=os.path.join("data", "settlement.csv"), help="Path to settlement CSV (unused)")
+    parser.add_argument("--ground-truth", default=os.path.join("data", "ground_truth.csv"), help="Path to ground truth CSV")
+    args = parser.parse_args()
+
     matches = load_csv("output/matches.csv")
     ground_truth = {row["settlement_id"]: set(row["txn_ids"].split("|"))
-                     for row in load_csv("data/ground_truth.csv")}
+                     for row in load_csv(args.ground_truth)}
 
     correct = 0
     wrong = []

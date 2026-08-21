@@ -59,6 +59,16 @@ Upgrade to a paid Gemini API tier to eliminate rate-limit fallback._
 
 ## How to run
 
+### Windows (Automated)
+
+Simply run the batch file in the root directory:
+```cmd
+run.bat
+```
+This script will automatically verify Python is installed, activate any local virtual environment (like `.venv` or `venv`) if found, load or prompt you for a `GEMINI_API_KEY` (allowing you to press Enter to run in heuristic fallback mode), verify dependencies, and execute all reconciliation phases sequentially.
+
+### macOS / Linux / Manual
+
 ```bash
 pip install -r requirements.txt
 python src/generate_data.py     # creates data/ledger.csv, settlement.csv, ground_truth.csv
@@ -85,5 +95,48 @@ src/
   generate_data.py   synthetic data generator (the messiness is intentional)
   reconcile.py        two-layer reconciliation pipeline
   evaluate.py          checks output against hidden ground truth
+  calibration.py       confidence calibration report generator
+  review_exceptions.py interactive CLI review for exceptions
 output/         matches.csv, exceptions.csv, audit_log.json
 ```
+
+## CSV Schema Requirements
+
+To run this pipeline against custom datasets, ensure your files match the following schemas:
+
+### Ledger CSV (`ledger.csv`)
+*   `txn_id` (String): Unique transaction identifier.
+*   `order_id` (String): Order reference identifier.
+*   `amount` (Float): Gross transaction amount.
+*   `payment_date` (ISO Date: `YYYY-MM-DD`): Date the payment occurred.
+*   `customer_ref` (String): Reference to the customer (optional).
+
+### Settlement CSV (`settlement.csv`)
+*   `settlement_id` (String): Unique settlement line identifier.
+*   `order_ref` (String): Order identifier (can be fuzzy or batch reference).
+*   `net_amount` (Float): Net transaction amount received (usually gross minus gateway fees).
+*   `settle_date` (ISO Date: `YYYY-MM-DD`): Date the settlement settled.
+*   `batch_id` (String): Optional batch identifier for grouped payments.
+
+### Ground Truth CSV (`ground_truth.csv` - optional, for evaluation only)
+*   `settlement_id` (String): Settlement ID.
+*   `txn_ids` (String): Pipe-separated internal transaction IDs (e.g., `TXN123|TXN456`).
+
+---
+
+## Extras
+
+The following scripts enhance the core reconciliation pipeline:
+
+1.  **Confidence Calibration Report (`src/calibration.py`)**
+    *   **Purpose**: Validates whether the LLM's confidence scores accurately reflect matching accuracy (e.g., do high-confidence matches translate to higher accuracy?).
+    *   **How to run**: `python src/calibration.py` (after reconciliation). It buckets matches into `0.75-0.85`, `0.85-0.95`, and `0.95-1.0` confidence bands, calculates accuracy against ground truth, flags small samples (fewer than 3), and outputs to `output/calibration_report.csv`.
+
+2.  **Configurable File Paths (`--ledger`, `--settlement`, `--ground-truth`)**
+    *   **Purpose**: Point the reconciliation and evaluation scripts at a different dataset without editing source code.
+    *   **How to run**: Add `--ledger <path>`, `--settlement <path>`, or `--ground-truth <path>` to `reconcile.py` or `evaluate.py`. Default values ensure the pipeline runs out-of-the-box on simulated data if flags are omitted.
+
+3.  **Human-in-the-Loop Exception Review (`src/review_exceptions.py`)**
+    *   **Purpose**: Simulates a real-world scenario where finance operators manually audit reconciliation exceptions.
+    *   **How to run**: `python src/review_exceptions.py`. An interactive CLI loops through logged exceptions, allowing operators to approve, manually resolve by entering a match ID and note, or skip them. State is saved progressively to `output/exceptions_reviewed.csv`, supporting Ctrl+C interrupts.
+

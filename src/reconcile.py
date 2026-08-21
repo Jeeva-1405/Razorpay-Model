@@ -18,6 +18,7 @@ Never forces a match. Every row's fate is logged for the audit trail.
 Run: python src/reconcile.py
 """
 
+import argparse
 import csv
 import itertools
 import json
@@ -181,8 +182,14 @@ def _heuristic_adjudicate(settlement, candidate):
 # ---------- main pipeline ----------
 
 def main():
-    settlements = load_csv(f"{DATA_DIR}/settlement.csv")
-    ledger = load_csv(f"{DATA_DIR}/ledger.csv")
+    parser = argparse.ArgumentParser(description="Reconciliation pipeline")
+    parser.add_argument("--ledger", default=os.path.join(DATA_DIR, "ledger.csv"), help="Path to ledger CSV")
+    parser.add_argument("--settlement", default=os.path.join(DATA_DIR, "settlement.csv"), help="Path to settlement CSV")
+    parser.add_argument("--ground-truth", default=os.path.join(DATA_DIR, "ground_truth.csv"), help="Path to ground truth CSV (unused)")
+    args = parser.parse_args()
+
+    settlements = load_csv(args.settlement)
+    ledger = load_csv(args.ledger)
 
     matches, matched_settlement_ids, matched_txn_ids = rules_match(settlements, ledger)
 

@@ -1,0 +1,4 @@
+confidence_bucket,sample_count,accuracy
+0.75-0.85,8,100.0%
+0.85-0.95,1,too few samples to be meaningful
+0.95-1.0,0,N/A
