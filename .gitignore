@@ -1,0 +1,14 @@
+# Local environment / secrets — NEVER commit these
+.env
+.env.*
+*.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# OS noise
+.DS_Store
+Thumbs.db

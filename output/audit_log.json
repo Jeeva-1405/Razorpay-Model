@@ -299,63 +299,63 @@
       "txn_ids": "TXN08308799",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2CfBHoDg89w7MTa1VN'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
     },
     {
       "settlement_id": "STL55823297",
       "txn_ids": "TXN46753040|TXN75289253",
       "matched_by": "llm",
       "confidence": 0.85,
-      "reasoning": "Accepted: 2-row batch sums to settlement net amount; no closer single-row explanation exists."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2Ck3jj9th5AH49kZX9'}), used heuristic fallback] Accepted: 2-row batch sums to settlement net amount; no closer single-row explanation exists."
     },
     {
       "settlement_id": "STL58454048",
       "txn_ids": "TXN62209771",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2Cprhw3De5HCrXeBg4'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
     },
     {
       "settlement_id": "STL21167938",
       "txn_ids": "TXN18827291",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2CuVGZfDVnxKob5ygf'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
     },
     {
       "settlement_id": "STL76575539",
       "txn_ids": "TXN42572396",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2CzGFguBUMKAtZGK47'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
     },
     {
       "settlement_id": "STL32944937",
       "txn_ids": "TXN69835139",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2D5CAxxBWyuCRk7VGk'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
     },
     {
       "settlement_id": "STL52695204",
       "txn_ids": "TXN76773058",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2D9qDkZ2QMZKYQ4hdc'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
     },
     {
       "settlement_id": "STL85800656",
       "txn_ids": "TXN31876960",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2DEiuXU5JcdxsPbDtT'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
     },
     {
       "settlement_id": "STL87503099",
       "txn_ids": "TXN54259618",
       "matched_by": "llm",
       "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+      "reasoning": "[LLM call failed (Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CeF2DKVtwdnAzbGSjyNCU'}), used heuristic fallback] Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
     }
   ],
   "exceptions": [

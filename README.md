@@ -43,6 +43,11 @@ below the confidence threshold, it's logged as an exception with a reason.
 
 ## Results
 
+_Run with real Anthropic API key (`claude-sonnet-4-6`). API calls reached Anthropic successfully
+(confirmed by live `request_id` in audit log) but fell back to deterministic heuristics due to
+zero credit balance — results are identical to the heuristic run. Add billing credits to enable
+full LLM reasoning text in `output/audit_log.json`._
+
 | Metric | Value |
 |---|---|
 | Settlements matched | `51 / 55 (92.7%)` |
