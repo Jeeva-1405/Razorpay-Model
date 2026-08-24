@@ -41,12 +41,6 @@ STL36905579,TXN95687303,rule:exact_id_amount_date,1.0,Exact order_id match; amou
 STL26390143,TXN22774697,rule:exact_id_amount_date,1.0,Exact order_id match; amount consistent with fee deduction; settlement date within window.
 STL50134465,TXN00785553,rule:exact_id_amount_date,1.0,Exact order_id match; amount consistent with fee deduction; settlement date within window.
 STL20112340,TXN45785244,rule:exact_id_amount_date,1.0,Exact order_id match; amount consistent with fee deduction; settlement date within window.
-STL55513512,TXN08308799,llm,0.8,Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent.
-STL55823297,TXN46753040|TXN75289253,llm,0.85,Accepted: 2-row batch sums to settlement net amount; no closer single-row explanation exists.
-STL58454048,TXN62209771,llm,0.8,Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent.
-STL21167938,TXN18827291,llm,0.8,Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent.
-STL76575539,TXN42572396,llm,0.8,Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent.
-STL32944937,TXN69835139,llm,0.8,Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent.
-STL52695204,TXN76773058,llm,0.8,Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent.
-STL85800656,TXN31876960,llm,0.8,Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent.
-STL87503099,TXN54259618,llm,0.8,Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent.
+STL55823297,TXN46753040|TXN75289253,llm,0.95,"The settlement batch_id and order_ref match BATCH066982, and the two candidate transactions sum to the settlement net amount of 64670.42."
+STL52695204,TXN76773058,llm,0.95,The candidate ledger record (TXN76773058) perfectly matches the settlement order_ref (ORD10458697) with an edit distance of 0.
+STL85800656,TXN31876960,llm,0.95,"The candidate internal payment record matches the settlement exactly on order_ref (edit distance 0), indicating they correspond to the same underlying transaction."

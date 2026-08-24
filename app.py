@@ -94,18 +94,35 @@ def ai_status():
         return jsonify(_ai_status_cache)
         
     try:
-        import google.generativeai as genai
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel("gemini-3.6-flash")
-        resp = model.generate_content(
-            "ok",
-            generation_config={"max_output_tokens": 10}
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=api_key)
+        resp = client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents="ok",
+            config=types.GenerateContentConfig(
+                max_output_tokens=10,
+                automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)
+            )
         )
         _ = resp.text
         _ai_status_cache = {"status": "active"}
     except Exception as e:
-        err_msg = str(e)[:150]
-        _ai_status_cache = {"status": "key_invalid", "error": err_msg}
+        err_str = str(e)
+        # Map known HTTP codes to short labels; avoid dumping raw JSON into the UI
+        _status_labels = {
+            "429": ("quota_exceeded", "429 — Free-tier quota exceeded. Key is valid; upgrade plan or wait for reset."),
+            "503": ("key_invalid",    "503 — Gemini service temporarily unavailable. Try again shortly."),
+            "401": ("key_invalid",    "401 — API key rejected. Check the key value in your .env file."),
+            "403": ("key_invalid",    "403 — Access forbidden. Verify the key has Gemini API permissions."),
+            "404": ("key_invalid",    "404 — Model not found. The model name may be incorrect."),
+        }
+        status, label = "key_invalid", "API error — check your GEMINI_API_KEY."
+        for code, (s, msg) in _status_labels.items():
+            if code in err_str:
+                status, label = s, msg
+                break
+        _ai_status_cache = {"status": status, "error": label}
         
     return jsonify(_ai_status_cache)
 

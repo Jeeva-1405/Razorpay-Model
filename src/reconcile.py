@@ -140,33 +140,79 @@ def llm_adjudicate(settlement, candidate):
     if not api_key:
         return _heuristic_adjudicate(settlement, candidate)
 
-    try:
-        import google.generativeai as genai
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel("gemini-3.6-flash")
-        prompt = (
-            "You are reconciling a bank settlement against candidate internal "
-            "payment record(s). Decide if they represent the same underlying "
-            "transaction(s). Reply with ONLY a JSON object, no markdown fences: "
-            '{"match": true/false, "confidence": 0.0-1.0, "reasoning": "..."}\n\n'
-            f"Settlement: {json.dumps(settlement)}\n"
-            f"Candidate basis: {candidate['basis']}\n"
-            f"Candidate ledger txn_ids: {candidate['txn_ids']}\n"
-        )
-        resp = model.generate_content(prompt)
-        text = resp.text.strip()
-        # Gemini sometimes wraps JSON in ```json fences despite instructions
-        if text.startswith("```"):
-            text = text.strip("`")
-            if text.startswith("json"):
-                text = text[4:]
-            text = text.strip()
-        parsed = json.loads(text)
-        return parsed.get("confidence", 0.0) if parsed.get("match") else 0.0, parsed.get("reasoning", "")
-    except Exception as e:
-        # never let an API hiccup crash the pipeline -- fall back and note it
-        conf, reason = _heuristic_adjudicate(settlement, candidate)
-        return conf, f"[LLM call failed ({e}), used heuristic fallback] {reason}"
+    import time
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key)
+    prompt = (
+        "You are reconciling a bank settlement against candidate internal "
+        "payment record(s). Decide if they represent the same underlying "
+        "transaction(s). Reply with ONLY a JSON object, no markdown fences: "
+        '{"match": true/false, "confidence": 0.0-1.0, "reasoning": "..."}\n\n'
+        f"Settlement: {json.dumps(settlement)}\n"
+        f"Candidate basis: {candidate['basis']}\n"
+        f"Candidate ledger txn_ids: {candidate['txn_ids']}\n"
+    )
+
+    last_err = None
+    for attempt in range(3):
+        try:
+            resp = client.models.generate_content(
+                model="gemini-3.6-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)
+                )
+            )
+            text = resp.text.strip()
+            # Gemini sometimes wraps JSON in ```json fences despite instructions
+            if text.startswith("```"):
+                text = text.strip("`")
+                if text.startswith("json"):
+                    text = text[4:]
+                text = text.strip()
+            parsed = json.loads(text)
+            return parsed.get("confidence", 0.0) if parsed.get("match") else 0.0, parsed.get("reasoning", "")
+        except Exception as e:
+            last_err = e
+            err_str = str(e)
+            # Retry on 503 (overloaded) or 429 (rate limit) with backoff
+            if "503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                wait = 2 ** attempt  # 1s, 2s, 4s
+                time.sleep(wait)
+                continue
+            break  # Non-retryable error — fall through immediately
+
+    # All retries exhausted or non-retryable error — use heuristic fallback
+    conf, reason = _heuristic_adjudicate(settlement, candidate)
+    err_summary = _summarise_api_error(last_err)
+    return conf, f"[LLM unavailable ({err_summary}), heuristic used] {reason}"
+
+
+
+def _summarise_api_error(exc):
+    """Return a short, human-readable summary of a Gemini API exception.
+    Avoids dumping the full JSON error body (with links, quota metrics, etc.)
+    into the reasoning column."""
+    if exc is None:
+        return "unknown error"
+    s = str(exc)
+    # Pull the HTTP status code if present (e.g. "429", "503")
+    for code in ("429", "503", "401", "403", "404", "500"):
+        if code in s:
+            labels = {
+                "429": "429 Quota exceeded",
+                "503": "503 Service unavailable",
+                "401": "401 Unauthorised",
+                "403": "403 Forbidden",
+                "404": "404 Model not found",
+                "500": "500 Internal server error",
+            }
+            return labels[code]
+    # Fallback: first 80 chars, no newlines
+    brief = s.replace("\n", " ").strip()
+    return brief[:80] + ("…" if len(brief) > 80 else "")
 
 
 def _heuristic_adjudicate(settlement, candidate):

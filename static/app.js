@@ -58,10 +58,16 @@ async function updateAiStatus(forceRecheck = false) {
             geminiStatusBanner.classList.add('active-mode');
             bannerStampText.textContent = 'AI Layer: Gemini Active';
             statLlmDesc.textContent = 'Gemini LLM matches';
+        } else if (data.status === 'quota_exceeded') {
+            geminiStatusBanner.classList.add('quota-mode');
+            bannerStampText.textContent = 'AI Layer: Quota Limit Hit';
+            bannerErrorText.textContent = data.error;
+            bannerErrorText.classList.remove('hidden');
+            statLlmDesc.textContent = 'Heuristic fallback (quota exceeded)';
         } else if (data.status === 'key_invalid') {
             geminiStatusBanner.classList.add('invalid-mode');
             bannerStampText.textContent = 'AI Layer: Key Invalid';
-            bannerErrorText.textContent = `API Error: ${data.error}`;
+            bannerErrorText.textContent = data.error;
             bannerErrorText.classList.remove('hidden');
             statLlmDesc.textContent = 'Heuristic fallback (invalid key)';
         } else {

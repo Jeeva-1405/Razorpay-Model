@@ -295,74 +295,57 @@
       "reasoning": "Exact order_id match; amount consistent with fee deduction; settlement date within window."
     },
     {
-      "settlement_id": "STL55513512",
-      "txn_ids": "TXN08308799",
-      "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
-    },
-    {
       "settlement_id": "STL55823297",
       "txn_ids": "TXN46753040|TXN75289253",
       "matched_by": "llm",
-      "confidence": 0.85,
-      "reasoning": "Accepted: 2-row batch sums to settlement net amount; no closer single-row explanation exists."
-    },
-    {
-      "settlement_id": "STL58454048",
-      "txn_ids": "TXN62209771",
-      "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
-    },
-    {
-      "settlement_id": "STL21167938",
-      "txn_ids": "TXN18827291",
-      "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
-    },
-    {
-      "settlement_id": "STL76575539",
-      "txn_ids": "TXN42572396",
-      "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 2); amount and date both consistent."
-    },
-    {
-      "settlement_id": "STL32944937",
-      "txn_ids": "TXN69835139",
-      "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+      "confidence": 0.95,
+      "reasoning": "The settlement batch_id and order_ref match BATCH066982, and the two candidate transactions sum to the settlement net amount of 64670.42."
     },
     {
       "settlement_id": "STL52695204",
       "txn_ids": "TXN76773058",
       "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
+      "confidence": 0.95,
+      "reasoning": "The candidate ledger record (TXN76773058) perfectly matches the settlement order_ref (ORD10458697) with an edit distance of 0."
     },
     {
       "settlement_id": "STL85800656",
       "txn_ids": "TXN31876960",
       "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 0); amount and date both consistent."
-    },
-    {
-      "settlement_id": "STL87503099",
-      "txn_ids": "TXN54259618",
-      "matched_by": "llm",
-      "confidence": 0.8,
-      "reasoning": "Accepted: fuzzy order_ref match (edit distance 1); amount and date both consistent."
+      "confidence": 0.95,
+      "reasoning": "The candidate internal payment record matches the settlement exactly on order_ref (edit distance 0), indicating they correspond to the same underlying transaction."
     }
   ],
   "exceptions": [
     {
       "side": "settlement",
+      "id": "STL55513512",
+      "reason": "candidates found but confidence below threshold"
+    },
+    {
+      "side": "settlement",
+      "id": "STL58454048",
+      "reason": "candidates found but confidence below threshold"
+    },
+    {
+      "side": "settlement",
       "id": "STL09818193",
       "reason": "no candidate ledger row found within tolerance/date window"
+    },
+    {
+      "side": "settlement",
+      "id": "STL21167938",
+      "reason": "candidates found but confidence below threshold"
+    },
+    {
+      "side": "settlement",
+      "id": "STL76575539",
+      "reason": "candidates found but confidence below threshold"
+    },
+    {
+      "side": "settlement",
+      "id": "STL32944937",
+      "reason": "candidates found but confidence below threshold"
     },
     {
       "side": "settlement",
@@ -378,6 +361,11 @@
       "side": "settlement",
       "id": "STL55782895",
       "reason": "no candidate ledger row found within tolerance/date window"
+    },
+    {
+      "side": "settlement",
+      "id": "STL87503099",
+      "reason": "candidates found but confidence below threshold"
     },
     {
       "side": "ledger",
@@ -411,6 +399,21 @@
     },
     {
       "side": "ledger",
+      "id": "TXN62209771",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN69835139",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN42572396",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
       "id": "TXN52547168",
       "reason": "no settlement found for this payment (possible failed payout)"
     },
@@ -421,12 +424,27 @@
     },
     {
       "side": "ledger",
+      "id": "TXN18827291",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
       "id": "TXN70271159",
       "reason": "no settlement found for this payment (possible failed payout)"
     },
     {
       "side": "ledger",
+      "id": "TXN54259618",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
       "id": "TXN15907854",
+      "reason": "no settlement found for this payment (possible failed payout)"
+    },
+    {
+      "side": "ledger",
+      "id": "TXN08308799",
       "reason": "no settlement found for this payment (possible failed payout)"
     }
   ]

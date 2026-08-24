@@ -1,8 +1,8 @@
 {
-  "matches_made": 51,
-  "correct": 51,
+  "matches_made": 45,
+  "correct": 45,
   "accuracy_pct": 100.0,
-  "recall_pct": 96.22641509433963,
+  "recall_pct": 84.90566037735849,
   "total_ground_truth": 53,
   "wrong_count": 0
 }

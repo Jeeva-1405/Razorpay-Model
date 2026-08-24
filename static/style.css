@@ -206,9 +206,15 @@ body {
 }
 
 .ai-banner.invalid-mode {
-    background-color: #FDF3E7; /* Light amber paper */
-    border: 2px dashed var(--stamp-amber);
-    color: var(--stamp-amber);
+    background-color: #FDF0F0; /* Light red paper */
+    border: 2px dashed #B94040;
+    color: #B94040;
+}
+
+.ai-banner.quota-mode {
+    background-color: #FDF8E7; /* Light warm yellow paper */
+    border: 2px dashed var(--stamp-mustard);
+    color: var(--stamp-mustard);
 }
 
 .ai-banner.no-key-mode {
@@ -219,12 +225,14 @@ body {
 
 .banner-error {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     margin-top: 8px;
     display: block;
     max-width: 650px;
-    word-break: break-all;
-    opacity: 0.85;
+    word-break: normal;
+    overflow-wrap: break-word;
+    opacity: 0.9;
+    line-height: 1.5;
 }
 
 
