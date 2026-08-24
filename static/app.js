@@ -124,20 +124,47 @@ btnGenerate.addEventListener('click', async () => {
     }
 });
 
-// Reconcile call
+// Reconcile call (async with polling to avoid Render 30s proxy timeout)
 btnReconcile.addEventListener('click', async () => {
     status02.textContent = 'Reconciling...';
     btnReconcile.disabled = true;
-    
+    let elapsed = 0;
+    let pollTimer = null;
+
     try {
-        const response = await fetch('/api/reconcile', { method: 'POST' });
-        const data = await response.json();
-        
-        if (data.success) {
+        // Step 1: kick off the background job
+        const startResp = await fetch('/api/reconcile', { method: 'POST' });
+        if (!startResp.ok) throw new Error(`Server error ${startResp.status}`);
+        const startData = await startResp.json();
+        const jobId = startData.job_id;
+
+        // Step 2: poll until done or error
+        await new Promise((resolve, reject) => {
+            pollTimer = setInterval(async () => {
+                elapsed += 2;
+                status02.textContent = `Reconciling... ${elapsed}s`;
+                try {
+                    const pollResp = await fetch(`/api/reconcile/status/${jobId}`);
+                    const pollData = await pollResp.json();
+
+                    if (pollData.status === 'done') {
+                        clearInterval(pollTimer);
+                        resolve(pollData);
+                    } else if (pollData.status === 'error') {
+                        clearInterval(pollTimer);
+                        reject(new Error(pollData.error || 'Reconcile failed'));
+                    }
+                    // still 'running' → keep polling
+                } catch (e) {
+                    clearInterval(pollTimer);
+                    reject(e);
+                }
+            }, 2000);
+        }).then(data => {
             status02.textContent = 'Completed';
             status02.className = 'status-indicator completed';
             logOutput(data.stdout);
-            
+
             // Render Stats
             statsGrid.classList.remove('hidden');
             const total = data.summary.total_settlements;
@@ -146,37 +173,37 @@ btnReconcile.addEventListener('click', async () => {
             const totalMatched = rulesMatched + llmMatched;
             const exceptionsCount = data.exceptions.length;
             const matchRateVal = total > 0 ? ((totalMatched / total) * 100).toFixed(1) : '0.0';
-            
+
             statMatchedRate.textContent = `${matchRateVal}%`;
             statMatchedRaw.textContent = `${totalMatched} of ${total} settled`;
             statRulesMatches.textContent = rulesMatched;
             statLlmMatches.textContent = llmMatched;
             statExceptions.textContent = exceptionsCount;
-            
+
             // Render AI Banner
-            await updateAiStatus();
-            
+            updateAiStatus();
+
             // Render Tables
             renderMatches(data.matches);
             renderExceptions(data.exceptions);
             resultsBook.classList.remove('hidden');
-            
+
             // Enable next step
             cardStep03.classList.remove('disabled');
             btnEvaluate.disabled = false;
             status03.textContent = 'Ready';
             status03.className = 'status-indicator ready';
-        } else {
-            status02.textContent = 'Failed';
-            logOutput('', data.error);
-            btnReconcile.disabled = false;
-        }
+        });
+
     } catch (err) {
+        if (pollTimer) clearInterval(pollTimer);
         status02.textContent = 'Error';
+        status02.className = 'status-indicator error';
         logOutput('', err.toString());
         btnReconcile.disabled = false;
     }
 });
+
 
 // Evaluate call
 btnEvaluate.addEventListener('click', async () => {

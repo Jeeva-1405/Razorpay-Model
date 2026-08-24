@@ -6,6 +6,7 @@ import sys
 import threading
 import time
 import urllib.request
+import uuid
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
@@ -147,24 +148,28 @@ def generate():
     }
     return jsonify({"success": True, "counts": counts, "stdout": output_or_err})
 
-@app.route("/api/reconcile", methods=["POST"])
-def reconcile():
+# In-memory job store for async reconcile
+_reconcile_jobs = {}
+
+
+def _run_reconcile_job(job_id):
+    """Runs reconcile.py in a background thread and stores the result."""
     success, output_or_err = run_script("reconcile.py")
     if not success:
-        return jsonify({"success": False, "error": output_or_err}), 400
+        _reconcile_jobs[job_id] = {"status": "error", "error": output_or_err}
+        return
 
     matches_path = os.path.join(PROJECT_ROOT, "output", "matches.csv")
     exceptions_path = os.path.join(PROJECT_ROOT, "output", "exceptions.csv")
-    
     matches = load_csv_rows(matches_path)
     exceptions = load_csv_rows(exceptions_path)
-    
     total_settlements = count_csv_rows("settlement.csv")
     matched_rules = sum(1 for m in matches if m.get("matched_by", "").startswith("rule"))
     matched_llm = sum(1 for m in matches if m.get("matched_by") == "llm")
     gemini_key_set = bool(os.environ.get("GEMINI_API_KEY"))
 
-    return jsonify({
+    _reconcile_jobs[job_id] = {
+        "status": "done",
         "success": True,
         "matches": matches,
         "exceptions": exceptions,
@@ -172,10 +177,30 @@ def reconcile():
             "total_settlements": total_settlements,
             "matched_rules": matched_rules,
             "matched_llm": matched_llm,
-            "gemini_key_set": gemini_key_set
+            "gemini_key_set": gemini_key_set,
         },
-        "stdout": output_or_err
-    })
+        "stdout": output_or_err,
+    }
+
+
+@app.route("/api/reconcile", methods=["POST"])
+def reconcile():
+    """Starts reconcile in a background thread; returns a job_id immediately.
+    Avoids Render's 30-second proxy timeout on long-running LLM calls."""
+    job_id = str(uuid.uuid4())
+    _reconcile_jobs[job_id] = {"status": "running"}
+    t = threading.Thread(target=_run_reconcile_job, args=(job_id,), daemon=True)
+    t.start()
+    return jsonify({"job_id": job_id})
+
+
+@app.route("/api/reconcile/status/<job_id>", methods=["GET"])
+def reconcile_status(job_id):
+    """Poll this endpoint until status is 'done' or 'error'."""
+    job = _reconcile_jobs.get(job_id)
+    if not job:
+        return jsonify({"status": "not_found"}), 404
+    return jsonify(job)
 
 @app.route("/api/evaluate", methods=["POST"])
 def evaluate():
