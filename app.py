@@ -3,6 +3,9 @@ import json
 import os
 import subprocess
 import sys
+import threading
+import time
+import urllib.request
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
@@ -195,6 +198,35 @@ def evaluate():
         "summary": summary_data,
         "stdout": output_or_err
     })
+
+# ---------- keep-alive (Render free tier anti-sleep) ----------
+
+@app.route("/ping")
+def ping():
+    """Health check endpoint — also the self-ping target."""
+    return "pong", 200
+
+
+def _keep_alive():
+    """Pings this service every 10 min so Render free tier never sleeps.
+    Uses RENDER_EXTERNAL_URL (set automatically by Render) so no manual config.
+    Has no effect locally (env var won't be set)."""
+    url = os.environ.get("RENDER_EXTERNAL_URL")
+    if not url:
+        return  # not running on Render, do nothing
+    ping_url = url.rstrip("/") + "/ping"
+    while True:
+        time.sleep(10 * 60)  # wait 10 minutes
+        try:
+            urllib.request.urlopen(ping_url, timeout=10)
+        except Exception:
+            pass  # silently ignore — next ping will retry
+
+
+# Start keep-alive thread when app loads (gunicorn imports this module)
+_t = threading.Thread(target=_keep_alive, daemon=True)
+_t.start()
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
